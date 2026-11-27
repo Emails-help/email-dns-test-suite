@@ -37,7 +37,20 @@ def spf_ip_syntax(case):
         return "invalid"
     return "valid" if network.version == case["family"] else "invalid"
 
+def dkim_tag_list(record):
+    parts = record.split(";")
+    if not parts[-1].strip(" \t"):
+        parts.pop()
+    seen = set()
+    for part in parts:
+        match = re.fullmatch(r"[ \t]*([A-Za-z][A-Za-z0-9_]*)[ \t]*=[ \t]*[\x20-\x7e\t]*", part)
+        if not match or match.group(1) in seen:
+            return "invalid"
+        seen.add(match.group(1))
+    return "valid" if seen else "invalid"
+
 DATASETS = {
+    "dkim-tag-list.json": (dkim_tag_list, "record"),
     "spf-ip-syntax.json": (spf_ip_syntax, None),
     "spf-dns-outcomes.json": (spf_dns_outcome, None),
     "spf.json": (select_spf, "txt"),
