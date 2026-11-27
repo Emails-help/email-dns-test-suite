@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc6376#section-3.2",
+  "description": "Isolated DKIM tag-list parsing, not key validation.",
+  "cases": [
+    {
+      "id": "normal",
+      "record": "v=DKIM1; p=YWJj",
+      "expected": "valid"
+    },
+    {
+      "id": "duplicate",
+      "record": "p=YWJj; p=ZGVm",
+      "expected": "invalid"
+    },
+    {
+      "id": "empty-value",
+      "record": "p=",
+      "expected": "valid"
+    },
+    {
+      "id": "trailing-semicolon",
+      "record": "p=YWJj;",
+      "expected": "valid"
+    },
+    {
+      "id": "missing-equals",
+      "record": "p",
+      "expected": "invalid"
+    },
+    {
+      "id": "empty-middle",
+      "record": "p=YWJj;; k=rsa",
+      "expected": "invalid"
+    }
+  ]
+}
