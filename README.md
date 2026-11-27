@@ -12,7 +12,7 @@ Additional datasets cover legacy RFC 7489 DMARC candidate selection (four cases)
 
 Seven additional SPF initial DNS lookup cases cover NXDOMAIN, NODATA, SERVFAIL, REFUSED, timeout and record selection ([RFC 7208 §4.4](https://www.rfc-editor.org/rfc/rfc7208#section-4.4)). These use synthetic DNS responses, not live network queries.
 
-Seven SPF IP syntax cases and six DKIM tag-list structural cases extend the suite to 47 fixtures. The tag-list checker covers unfolded ASCII examples only; it does not validate cryptographic keys or full RFC grammar.
+Ten SPF IP syntax cases and six DKIM tag-list structural cases extend the suite to 50 fixtures. The tag-list checker covers unfolded ASCII examples only; it does not validate cryptographic keys or full RFC grammar.
 
 ## Quick start
 
