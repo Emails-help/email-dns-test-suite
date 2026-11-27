@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc7208#section-3.3",
+  "description": "TXT character-string concatenation without inserted whitespace.",
+  "cases": [
+    {
+      "id": "single",
+      "chunks": [
+        "v=spf1 -all"
+      ],
+      "expected": "v=spf1 -all"
+    },
+    {
+      "id": "split-version",
+      "chunks": [
+        "v=sp",
+        "f1 -all"
+      ],
+      "expected": "v=spf1 -all"
+    },
+    {
+      "id": "preserve-space",
+      "chunks": [
+        "v=spf1 ",
+        "-all"
+      ],
+      "expected": "v=spf1 -all"
+    },
+    {
+      "id": "no-inserted-space",
+      "chunks": [
+        "v=spf1",
+        "-all"
+      ],
+      "expected": "v=spf1-all"
+    },
+    {
+      "id": "empty-chunk",
+      "chunks": [
+        "v=spf1 ",
+        "",
+        "-all"
+      ],
+      "expected": "v=spf1 -all"
+    }
+  ]
+}
