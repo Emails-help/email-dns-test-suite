@@ -44,6 +44,48 @@
         "V=SPF1 -all"
       ],
       "expected": "selected"
+    },
+    {
+      "id": "unrelated-txt",
+      "txt": [
+        "verification=example",
+        "v=spf1 -all"
+      ],
+      "expected": "selected"
+    },
+    {
+      "id": "empty-answer",
+      "txt": [],
+      "expected": "none"
+    },
+    {
+      "id": "leading-space",
+      "txt": [
+        " v=spf1 -all"
+      ],
+      "expected": "none"
+    },
+    {
+      "id": "tab-after-version",
+      "txt": [
+        "v=spf1\t-all"
+      ],
+      "expected": "none"
+    },
+    {
+      "id": "version-prefix",
+      "txt": [
+        "v=spf1x -all"
+      ],
+      "expected": "none"
+    },
+    {
+      "id": "mixed-case-duplicate",
+      "txt": [
+        "v=spf1 -all",
+        "V=SPF1 ~all"
+      ],
+      "expected": "permerror"
     }
   ]
 }
