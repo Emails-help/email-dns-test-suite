@@ -114,6 +114,23 @@
       ],
       "expected": "permerror",
       "note": "Flattened trace across recursive evaluations; budget is global."
+    },
+    {
+      "id": "uppercase-eleven",
+      "terms": [
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE",
+        "INCLUDE"
+      ],
+      "expected": "permerror"
     }
   ]
 }
