@@ -6,7 +6,7 @@ Open, reproducible email DNS conformance fixtures maintained by [Emails.help](ht
 
 Early development: twelve SPF record-selection cases based on [RFC 7208 §4.5](https://www.rfc-editor.org/rfc/rfc7208#section-4.5). This is not a full SPF, DKIM or DMARC validator.
 
-The additional `fixtures/spf-lookup-budget.json` dataset contains seven abstract evaluated-term traces for the global ten-term limit in [RFC 7208 §4.6.4](https://www.rfc-editor.org/rfc/rfc7208#section-4.6.4). These are not raw DNS query counts or full policy evaluations. The runner covers all four datasets.
+The additional `fixtures/spf-lookup-budget.json` dataset contains eight abstract evaluated-term traces for the global ten-term limit in [RFC 7208 §4.6.4](https://www.rfc-editor.org/rfc/rfc7208#section-4.6.4). These are not raw DNS query counts or full policy evaluations. The runner covers all four datasets.
 
 Additional datasets cover legacy RFC 7489 DMARC candidate selection (four cases) and RFC 6376 DKIM public-key p-tag presence/revocation (three cases). These are isolated smoke tests, not complete protocol validators. DMARC fixtures are explicitly versioned to the legacy specification.
 
@@ -33,3 +33,7 @@ The included reference runner is a smoke test, not independent proof of conforma
 - Independent implementation adapters
 
 Contributions with precise standards references and synthetic fixtures are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
