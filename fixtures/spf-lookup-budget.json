@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc7208#section-4.6.4",
+  "description": "Abstract traces of evaluated terms, not literal DNS query counts or complete SPF evaluations. Other limits and errors are excluded.",
+  "cases": [
+    {
+      "id": "zero-terms",
+      "terms": [],
+      "expected": "within-limit"
+    },
+    {
+      "id": "ten-includes",
+      "terms": [
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include"
+      ],
+      "expected": "within-limit"
+    },
+    {
+      "id": "eleven-includes",
+      "terms": [
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include"
+      ],
+      "expected": "permerror"
+    },
+    {
+      "id": "mixed-ten",
+      "terms": [
+        "include",
+        "a",
+        "mx",
+        "ptr",
+        "exists",
+        "redirect",
+        "a",
+        "mx",
+        "exists",
+        "include"
+      ],
+      "expected": "within-limit"
+    },
+    {
+      "id": "mixed-eleven",
+      "terms": [
+        "include",
+        "a",
+        "mx",
+        "ptr",
+        "exists",
+        "redirect",
+        "a",
+        "mx",
+        "exists",
+        "include",
+        "a"
+      ],
+      "expected": "permerror"
+    },
+    {
+      "id": "non-dns-terms",
+      "terms": [
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip4",
+        "ip6",
+        "all"
+      ],
+      "expected": "within-limit"
+    },
+    {
+      "id": "nested-shared-budget",
+      "terms": [
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include",
+        "include"
+      ],
+      "expected": "permerror",
+      "note": "Flattened trace across recursive evaluations; budget is global."
+    }
+  ]
+}
