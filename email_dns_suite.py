@@ -1,4 +1,4 @@
-"""Offline SPF record-selection reference and fixture runner."""
+"""Offline reference smoke tests for isolated email DNS protocol stages."""
 import json
 import re
 from pathlib import Path
@@ -8,14 +8,36 @@ def select_spf(records):
                if re.match(r"^v=spf1(?: |$)", record, re.ASCII | re.IGNORECASE)]
     return "none" if not matches else "selected" if len(matches) == 1 else "permerror"
 
+def lookup_budget(terms):
+    counted = {"include", "a", "mx", "ptr", "exists", "redirect"}
+    return "permerror" if sum(t in counted for t in terms) > 10 else "within-limit"
+
+def select_dmarc(records):
+    matches = [r for r in records if re.match(r"^v=DMARC1(?:\s*;|$)", r)]
+    return "none" if not matches else "selected" if len(matches) == 1 else "multiple"
+
+def dkim_key_status(tags):
+    return "missing" if "p" not in tags else "revoked" if not tags["p"] else "present"
+
+DATASETS = {
+    "spf.json": (select_spf, "txt"),
+    "spf-lookup-budget.json": (lookup_budget, "terms"),
+    "dmarc-discovery.json": (select_dmarc, "txt"),
+    "dkim-key-tags.json": (dkim_key_status, "tags"),
+}
+
+def results():
+    for filename, (check, field) in DATASETS.items():
+        data = json.loads((Path(__file__).parent / "fixtures" / filename).read_text(encoding="utf-8"))
+        for case in data["cases"]:
+            yield filename, case["id"], check(case[field]), case["expected"]
+
 def main():
-    data = json.loads((Path(__file__).parent / "fixtures/spf.json").read_text(encoding="utf-8"))
     failures = 0
-    for case in data["cases"]:
-        actual = select_spf(case["txt"])
-        ok = actual == case["expected"]
+    for filename, case_id, actual, expected in results():
+        ok = actual == expected
         failures += not ok
-        print(f"{'PASS' if ok else 'FAIL'} {case['id']}: {actual}")
+        print(f"{'PASS' if ok else 'FAIL'} {filename}/{case_id}: {actual}")
     return int(bool(failures))
 
 if __name__ == "__main__":
