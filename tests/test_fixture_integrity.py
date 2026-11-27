@@ -18,5 +18,9 @@ class FixtureIntegrityTests(unittest.TestCase):
                     self.assertIsInstance(case["id"], str)
                     self.assertNotIn(case["id"], ids)
                     ids.add(case["id"])
-                    self.assertIsInstance(case[field], dict if field == "tags" else list)
+                    if field is None:
+                        self.assertIn(case["rcode"], {"NOERROR", "NXDOMAIN", "SERVFAIL", "REFUSED", "TIMEOUT"})
+                        self.assertIsInstance(case["txt"], list)
+                    else:
+                        self.assertIsInstance(case[field], dict if field == "tags" else list)
                     self.assertIsInstance(case["expected"], str)
