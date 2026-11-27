@@ -1,4 +1,5 @@
 """Offline reference smoke tests for isolated email DNS protocol stages."""
+import ipaddress
 import json
 import re
 from pathlib import Path
@@ -26,7 +27,18 @@ def select_dmarc(records):
 def dkim_key_status(tags):
     return "missing" if "p" not in tags else "revoked" if not tags["p"] else "present"
 
+def spf_ip_syntax(case):
+    value = case["value"]
+    if "/" in value and not re.fullmatch(r"[0-9]+", value.split("/", 1)[1]):
+        return "invalid"
+    try:
+        network = ipaddress.ip_network(value, strict=False)
+    except ValueError:
+        return "invalid"
+    return "valid" if network.version == case["family"] else "invalid"
+
 DATASETS = {
+    "spf-ip-syntax.json": (spf_ip_syntax, None),
     "spf-dns-outcomes.json": (spf_dns_outcome, None),
     "spf.json": (select_spf, "txt"),
     "spf-lookup-budget.json": (lookup_budget, "terms"),
