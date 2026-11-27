@@ -18,7 +18,10 @@ class FixtureIntegrityTests(unittest.TestCase):
                     self.assertIsInstance(case["id"], str)
                     self.assertNotIn(case["id"], ids)
                     ids.add(case["id"])
-                    if field is None:
+                    if filename == "spf-ip-syntax.json":
+                        self.assertIn(case["family"], {4, 6})
+                        self.assertIsInstance(case["value"], str)
+                    elif field is None:
                         self.assertIn(case["rcode"], {"NOERROR", "NXDOMAIN", "SERVFAIL", "REFUSED", "TIMEOUT"})
                         self.assertIsInstance(case["txt"], list)
                     else:
