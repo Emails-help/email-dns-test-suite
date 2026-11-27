@@ -29,6 +29,8 @@ def dkim_key_status(tags):
 
 def spf_ip_syntax(case):
     value = case["value"]
+    if "%" in value:
+        return "invalid"
     if "/" in value and not re.fullmatch(r"[0-9]+", value.split("/", 1)[1]):
         return "invalid"
     try:
