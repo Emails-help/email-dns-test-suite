@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc7489#section-6.6.3",
+  "description": "Legacy RFC 7489 candidate selection only; not organizational-domain discovery or full validation.",
+  "cases": [
+    {
+      "id": "none",
+      "txt": [
+        "verification=x"
+      ],
+      "expected": "none"
+    },
+    {
+      "id": "single",
+      "txt": [
+        "v=DMARC1; p=reject"
+      ],
+      "expected": "selected"
+    },
+    {
+      "id": "duplicate",
+      "txt": [
+        "v=DMARC1; p=none",
+        "v=DMARC1; p=reject"
+      ],
+      "expected": "multiple"
+    },
+    {
+      "id": "wrong-version",
+      "txt": [
+        "v=DMARC2; p=reject"
+      ],
+      "expected": "none"
+    }
+  ]
+}
