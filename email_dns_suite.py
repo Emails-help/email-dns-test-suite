@@ -51,7 +51,11 @@ def dkim_tag_list(record):
         seen.add(match.group(1))
     return "valid" if seen else "invalid"
 
+def concatenate_txt(chunks):
+    return "".join(chunks)
+
 DATASETS = {
+    "spf-txt-chunks.json": (concatenate_txt, "chunks"),
     "dkim-tag-list.json": (dkim_tag_list, "record"),
     "spf-ip-syntax.json": (spf_ip_syntax, None),
     "spf-dns-outcomes.json": (spf_dns_outcome, None),
