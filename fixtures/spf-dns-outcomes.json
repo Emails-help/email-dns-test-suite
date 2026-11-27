@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc7208#section-4.4",
+  "description": "Initial SPF TXT lookup outcomes only, before policy evaluation. NODATA is represented by NOERROR with an empty TXT answer.",
+  "cases": [
+    {
+      "id": "nxdomain",
+      "rcode": "NXDOMAIN",
+      "txt": [],
+      "expected": "none"
+    },
+    {
+      "id": "nodata",
+      "rcode": "NOERROR",
+      "txt": [],
+      "expected": "none"
+    },
+    {
+      "id": "servfail",
+      "rcode": "SERVFAIL",
+      "txt": [],
+      "expected": "temperror"
+    },
+    {
+      "id": "refused",
+      "rcode": "REFUSED",
+      "txt": [],
+      "expected": "temperror"
+    },
+    {
+      "id": "timeout",
+      "rcode": "TIMEOUT",
+      "txt": [],
+      "expected": "temperror"
+    },
+    {
+      "id": "single",
+      "rcode": "NOERROR",
+      "txt": [
+        "v=spf1 -all"
+      ],
+      "expected": "selected"
+    },
+    {
+      "id": "multiple",
+      "rcode": "NOERROR",
+      "txt": [
+        "v=spf1 -all",
+        "v=spf1 ~all"
+      ],
+      "expected": "permerror"
+    }
+  ]
+}
