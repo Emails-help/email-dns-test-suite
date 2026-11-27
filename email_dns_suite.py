@@ -8,6 +8,13 @@ def select_spf(records):
                if re.match(r"^v=spf1(?: |\Z)", record, re.ASCII | re.IGNORECASE)]
     return "none" if not matches else "selected" if len(matches) == 1 else "permerror"
 
+def spf_dns_outcome(case):
+    if case["rcode"] == "NXDOMAIN":
+        return "none"
+    if case["rcode"] != "NOERROR":
+        return "temperror"
+    return select_spf(case["txt"])
+
 def lookup_budget(terms):
     counted = {"include", "a", "mx", "ptr", "exists", "redirect"}
     return "permerror" if sum(t.lower() in counted for t in terms) > 10 else "within-limit"
@@ -20,6 +27,7 @@ def dkim_key_status(tags):
     return "missing" if "p" not in tags else "revoked" if not tags["p"] else "present"
 
 DATASETS = {
+    "spf-dns-outcomes.json": (spf_dns_outcome, None),
     "spf.json": (select_spf, "txt"),
     "spf-lookup-budget.json": (lookup_budget, "terms"),
     "dmarc-discovery.json": (select_dmarc, "txt"),
@@ -30,7 +38,7 @@ def results():
     for filename, (check, field) in DATASETS.items():
         data = json.loads((Path(__file__).parent / "fixtures" / filename).read_text(encoding="utf-8"))
         for case in data["cases"]:
-            yield filename, case["id"], check(case[field]), case["expected"]
+            yield filename, case["id"], check(case if field is None else case[field]), case["expected"]
 
 def main():
     failures = 0
