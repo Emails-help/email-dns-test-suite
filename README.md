@@ -4,7 +4,9 @@ Open, reproducible email DNS conformance fixtures maintained by [Emails.help](ht
 
 ## Current scope
 
-Early development: six SPF record-selection cases based on [RFC 7208 §4.5](https://www.rfc-editor.org/rfc/rfc7208#section-4.5). This is not yet a full SPF validator or DKIM/DMARC test suite.
+Early development: twelve SPF record-selection cases based on [RFC 7208 §4.5](https://www.rfc-editor.org/rfc/rfc7208#section-4.5). This is not yet a full SPF validator or DKIM/DMARC test suite.
+
+The additional `fixtures/spf-lookup-budget.json` dataset contains seven abstract evaluated-term traces for the global ten-term limit in [RFC 7208 §4.6.4](https://www.rfc-editor.org/rfc/rfc7208#section-4.6.4). These are not raw DNS query counts or full policy evaluations. The current runner covers record selection only.
 
 ## Quick start
 
