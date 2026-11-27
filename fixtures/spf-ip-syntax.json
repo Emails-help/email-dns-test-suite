@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc7208#section-5.6",
+  "description": "Isolated SPF IP network syntax, not full mechanism evaluation.",
+  "cases": [
+    {
+      "id": "ipv4",
+      "family": 4,
+      "value": "192.0.2.0/24",
+      "expected": "valid"
+    },
+    {
+      "id": "ipv6",
+      "family": 6,
+      "value": "2001:db8::/32",
+      "expected": "valid"
+    },
+    {
+      "id": "bad-v4",
+      "family": 4,
+      "value": "192.0.2.256",
+      "expected": "invalid"
+    },
+    {
+      "id": "bad-prefix",
+      "family": 4,
+      "value": "192.0.2.1/33",
+      "expected": "invalid"
+    },
+    {
+      "id": "bad-v6-prefix",
+      "family": 6,
+      "value": "2001:db8::/129",
+      "expected": "invalid"
+    },
+    {
+      "id": "wrong-family",
+      "family": 4,
+      "value": "2001:db8::",
+      "expected": "invalid"
+    },
+    {
+      "id": "v4-netmask",
+      "family": 4,
+      "value": "192.0.2.0/255.255.255.0",
+      "expected": "invalid"
+    }
+  ]
+}
