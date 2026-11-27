@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc6376#section-3.6.1",
+  "description": "Isolated p tag presence and revocation; no cryptographic validation.",
+  "cases": [
+    {
+      "id": "missing",
+      "tags": {
+        "k": "rsa"
+      },
+      "expected": "missing"
+    },
+    {
+      "id": "revoked",
+      "tags": {
+        "p": ""
+      },
+      "expected": "revoked"
+    },
+    {
+      "id": "present",
+      "tags": {
+        "p": "YWJj"
+      },
+      "expected": "present"
+    }
+  ]
+}
