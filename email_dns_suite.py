@@ -5,15 +5,15 @@ from pathlib import Path
 
 def select_spf(records):
     matches = [record for record in records
-               if re.match(r"^v=spf1(?: |$)", record, re.ASCII | re.IGNORECASE)]
+               if re.match(r"^v=spf1(?: |\Z)", record, re.ASCII | re.IGNORECASE)]
     return "none" if not matches else "selected" if len(matches) == 1 else "permerror"
 
 def lookup_budget(terms):
     counted = {"include", "a", "mx", "ptr", "exists", "redirect"}
-    return "permerror" if sum(t in counted for t in terms) > 10 else "within-limit"
+    return "permerror" if sum(t.lower() in counted for t in terms) > 10 else "within-limit"
 
 def select_dmarc(records):
-    matches = [r for r in records if re.match(r"^v=DMARC1(?:\s*;|$)", r)]
+    matches = [r for r in records if re.match(r"^v=DMARC1(?:[ \t]*;|\Z)", r)]
     return "none" if not matches else "selected" if len(matches) == 1 else "multiple"
 
 def dkim_key_status(tags):
