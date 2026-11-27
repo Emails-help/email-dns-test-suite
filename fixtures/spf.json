@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reference": "https://www.rfc-editor.org/rfc/rfc7208#section-4.5",
+  "cases": [
+    {
+      "id": "no-record",
+      "txt": [
+        "verification=example"
+      ],
+      "expected": "none"
+    },
+    {
+      "id": "single-record",
+      "txt": [
+        "v=spf1 -all"
+      ],
+      "expected": "selected"
+    },
+    {
+      "id": "multiple-records",
+      "txt": [
+        "v=spf1 -all",
+        "v=spf1 ~all"
+      ],
+      "expected": "permerror"
+    },
+    {
+      "id": "wrong-version",
+      "txt": [
+        "v=spf10 -all"
+      ],
+      "expected": "none"
+    },
+    {
+      "id": "version-only",
+      "txt": [
+        "v=spf1"
+      ],
+      "expected": "selected"
+    },
+    {
+      "id": "case-insensitive-version",
+      "txt": [
+        "V=SPF1 -all"
+      ],
+      "expected": "selected"
+    }
+  ]
+}
