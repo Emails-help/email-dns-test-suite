@@ -44,6 +44,24 @@
       "family": 4,
       "value": "192.0.2.0/255.255.255.0",
       "expected": "invalid"
+    },
+    {
+      "id": "ipv6-zone",
+      "family": 6,
+      "value": "fe80::1%eth0",
+      "expected": "invalid"
+    },
+    {
+      "id": "ipv6-zero-prefix",
+      "family": 6,
+      "value": "::/0",
+      "expected": "valid"
+    },
+    {
+      "id": "ipv4-zero-prefix",
+      "family": 4,
+      "value": "0.0.0.0/0",
+      "expected": "valid"
     }
   ]
 }
